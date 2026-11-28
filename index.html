@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青柠记账 Financial Pet — 会陪你记账的小狗</title>
+<meta name="description" content="青柠记账（Financial Pet）是一个纯离线的微信小程序：账单只存在你的手机里，没有账号、没有云端，还有一只从蛋开始养的记账小狗。">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="青柠记账 Financial Pet — 会陪你记账的小狗">
+<meta property="og:description" content="纯离线记账小程序：账单不出手机，还有一只从蛋开始养的小狗。复制小程序链接，粘贴到微信聊天即可打开。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="青柠记账">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="青柠记账,记账小程序,微信记账,离线记账,本地记账,语音记账,宠物记账,微信账单导入,支付宝账单导入,心愿存钱罐,记账助手">
+<meta name="applicable-device" content="pc,mobile">
+<meta http-equiv="Cache-Control" content="no-transform">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "青柠记账",
+      "alternateName": "Financial Pet",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "微信小程序",
+      "softwareVersion": "4.3.23",
+      "description": "青柠记账是一个纯离线的微信记账小程序：账单数据只存储在手机本地，没有账号系统和云端，提供语音记账、微信/支付宝账单导入、心愿存钱罐、宠物养成等特色功能。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "featureList": [
+        "语音记账",
+        "微信账单导入",
+        "支付宝账单导入",
+        "自动记账",
+        "心愿存钱罐",
+        "宠物养成系统",
+        "多币种换算",
+        "手写笔记与待办",
+        "资产管理",
+        "本地存储与 JSON 全量导出"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "如何打开青柠记账小程序",
+      "step": [
+        { "@type": "HowToStep", "text": "在微信首页顶部搜索「青柠记账」" },
+        { "@type": "HowToStep", "text": "或复制官网提供的小程序链接，粘贴到任意微信聊天后点开直达" },
+        { "@type": "HowToStep", "text": "点开即用，无需下载安装，不注册不登录" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "青柠记账收费吗？", "acceptedAnswer": { "@type": "Answer", "text": "完全免费。看广告换奖励是可选的，不看也不影响任何记账功能。" } },
+        { "@type": "Question", "name": "账单数据会上传到服务器吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。全部数据只存在手机本地缓存里，没有账号系统和云端，联网仅用于节假日数据同步与公告，与你的记录无关。" } },
+        { "@type": "Question", "name": "换手机或误删小程序后，数据怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "在「我的 → 导出数据」一键导出 JSON 备份，新设备导入即可完整恢复——记录、分类、资产、心愿、宠物、成就全部带走。" } },
+        { "@type": "Question", "name": "支持哪些记账方式？", "acceptedAnswer": { "@type": "Answer", "text": "手动快速记账、语音记账、自动记账，还可以直接导入微信、支付宝的账单文件，历史消费一键归档。" } },
+        { "@type": "Question", "name": "宠物系统是什么？", "acceptedAnswer": { "@type": "Answer", "text": "一只从蛋开始养的记账小狗：七种心情状态机、等级与经验，记一笔涨一点经验，全部离线运行。" } },
+        { "@type": "Question", "name": "青柠记账和其他记账应用有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "不注册不登录、无云端、数据不出设备，同时把记账做成宠物养成——枯燥的坚持变成看得见的陪伴。" } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M64 16 C 30 16, 20 60, 20 80 C 20 105, 40 112, 64 112 C 88 112, 108 105, 108 80 C 108 60, 98 16, 64 16 Z' fill='%23FEFCBF' stroke='%234A5568' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23F6AD55' opacity='.6'/%3E%3Ccircle cx='80' cy='70' r='12' fill='%23F6AD55' opacity='.6'/%3E%3C/svg%3E">
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#FAF8F3;
+  --panel:#FFFFFF;
+  --ink:#1F2A37;
+  --ink-2:#5B6472;
+  --ink-3:#636B78;
+  --hairline:rgba(31,42,55,.09);
+  --hairline-strong:rgba(31,42,55,.16);
+  --accent:#4D7C0F;
+  --accent-deep:#3F6212;
+  --lime-tint:#F1F8E4;
+  --green:#10B981;
+  --amber:#F6AD55;
+  --egg:#FEFCBF;
+  --gold:#D4A76A;
+  --blush:#F9C9C0;
+  --mint:#EFFBF2;
+  --sky:#EFF7FF;
+  --cream:#F9F4EC;
+  --dark:#20232B;
+  --dark-2:#2A2E38;
+  --paper-on-dark:#F3EFE6;
+  --muted-on-dark:#A7ACB8;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:20px;
+  --r-sm:12px;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --shadow-card:0 24px 48px -22px rgba(31,42,55,.14);
+  --shadow-float:0 44px 88px -34px rgba(31,42,55,.24);
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Noto Sans SC","Segoe UI","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono",monospace;
+  --accent-2:var(--amber);
+}
+/* ============ base ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--egg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+a,button{-webkit-tap-highlight-color:rgba(31,42,55,.08)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:108px 0}
+.ic{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ic-f{fill:currentColor;stroke:none}
+/* eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;
+  color:var(--ink-3);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
+h2{
+  font-size:clamp(30px,4vw,44px);
+  font-weight:800;letter-spacing:-.015em;line-height:1.22;
+  margin:18px 0 14px;
+}
+.lede{color:var(--ink-2);font-size:17px;max-width:34em;line-height:1.75}
+/* ============ ambient mesh ============ */
+.mesh{
+  position:fixed;top:-180px;right:-160px;width:720px;height:720px;
+  background:radial-gradient(closest-side,rgba(246,173,85,.15),rgba(163,197,73,.12) 55%,transparent 75%);
+  pointer-events:none;z-index:0;
+  animation:drift 26s var(--ease) infinite alternate;
+  will-change:transform;
+}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1);opacity:.9}
+  100%{transform:translate(-90px,70px) scale(1.12);opacity:.55}
+}
+/* ============ reveal ============ */
+.has-io .rv{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.has-io .rv.on{opacity:1;transform:none;filter:none}
+[data-d="1"]{transition-delay:.1s}[data-d="2"]{transition-delay:.2s}[data-d="3"]{transition-delay:.3s}
+/* ============ nav ============ */
+.nav{
+  position:sticky;top:18px;left:0;right:0;z-index:50;
+  display:flex;justify-content:center;padding:0 16px;
+  transition:transform .35s var(--ease);
+}
+.nav-hidden{transition:none;transform:translateY(-140%)}
+.nav-pill{
+  display:flex;align-items:center;gap:26px;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--hairline);border-radius:999px;
+  padding:9px 10px 9px 18px;
+  box-shadow:0 12px 32px -14px rgba(31,42,55,.18);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px}
+.brand .en{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:var(--ink-3);font-weight:500;display:inline;margin-left:9px}
+.brand .cn{display:inline-flex;align-items:baseline;line-height:1.1;font-size:15px}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--ink-2);font-weight:500;letter-spacing:.02em}
+.nav-links a{padding:6px 2px;white-space:nowrap;transition:color .3s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a[aria-current="true"]{color:var(--ink);font-weight:700}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;border-radius:999px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.5;
+  padding:10px 18px;cursor:pointer;border:none;font-family:var(--font-sans);
+  transition:transform .3s var(--ease),background .3s var(--ease);
+}
+.nav-cta .t-main::before{content:attr(data-label)}
+.nav-cta .t-sub::before{content:attr(data-label)}
+@media (max-width:600px){.nav-cta .t-sub::before{content:none}}
+.nav-cta:hover{background:#111827;transform:scale(1.03)}
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  border-radius:999px;padding:8px 8px 8px 24px;
+  font-size:16px;font-weight:600;letter-spacing:.02em;line-height:1.5;
+  cursor:pointer;border:none;font-family:var(--font-sans);
+  transition:transform .35s var(--ease),box-shadow .3s var(--ease);
+}
+.btn:active{transform:scale(.98)}
+.btn .arrow{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  transition:transform .3s var(--ease);
+}
+.btn:hover .arrow{transform:translate(2px,-2px) scale(1.06)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 16px 32px -12px rgba(77,124,15,.5)}
+.btn-primary .arrow{background:rgba(255,255,255,.18);color:#fff}
+.btn-primary:hover{box-shadow:0 20px 40px -12px rgba(77,124,15,.6)}
+.btn-ghost{background:transparent;color:var(--ink);padding:8px 24px;border:1px solid var(--hairline-strong)}
+.btn-ghost:hover{background:rgba(255,255,255,.7)}
+/* ============ hero ============ */
+.hero{
+  min-height:100vh;
+  min-height:100dvh;display:flex;align-items:center;
+  padding:68px 0 90px;position:relative;z-index:1;
+}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;width:100%}
+.hero .wrap>*{min-width:0}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;
+  border:1px solid var(--hairline-strong);border-radius:999px;
+  padding:7px 14px;color:var(--ink-2);background:rgba(255,255,255,.6);
+}
+.hero-tag b{color:var(--accent-deep);font-weight:600}
+h1{
+  font-size:clamp(42px,6.4vw,82px);
+  font-weight:800;letter-spacing:-.02em;line-height:1.16;
+  margin:26px 0 22px;
+}
+.h1-u{position:relative;white-space:nowrap}
+.h1-u svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.32em;overflow:visible}
+.h1-u svg path{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
+.hero-lede{color:var(--ink-2);font-size:17.5px;max-width:32em;line-height:1.8}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-meta{
+  margin-top:26px;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.14em;color:var(--ink-3);
+}
+/* phone */
+.hero-phone{position:relative;display:flex;justify-content:center}
+.phone{
+  width:100%;max-width:330px;background:#fff;border:1px solid var(--hairline);
+  border-radius:52px;padding:12px;box-shadow:var(--shadow-float);
+  position:relative;z-index:2;
+}
+.screen{
+  border-radius:42px;overflow:hidden;
+  background:linear-gradient(170deg,#EAF4FF 0%,#FDFEFF 62%,#FFFFFF 100%);
+  padding:18px 16px 22px;position:relative;
+}
+.island{width:96px;height:24px;border-radius:999px;background:#1F2A37;margin:2px auto 16px}
+.p-brand{font-weight:800;font-size:13px;letter-spacing:-.01em;padding:0 4px}
+.p-brand::before{content:attr(data-label)}
+.p-pet{position:relative;text-align:center;margin:10px 0 6px}
+.p-pet svg.egg{width:104px;height:104px;margin:0 auto;animation:pfloat 4.2s ease-in-out infinite alternate}
+@keyframes pfloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.p-dialog{
+  display:inline-block;background:rgba(255,255,255,.85);
+  border-radius:14px;
+  font-size:12.5px;color:var(--ink-2);padding:7px 12px;margin-bottom:10px;
+  box-shadow:0 8px 20px -10px rgba(31,42,55,.15);
+}
+.p-status{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.78);
+  border-radius:14px;padding:8px 12px;margin-bottom:12px;
+  font-size:12px;color:var(--ink-2);
+}
+.p-lv{font-weight:700;color:var(--ink)}
+.p-exp{flex:1;height:6px;background:rgba(31,42,55,.08);border-radius:999px;margin-left:12px;overflow:hidden}
+.p-exp i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--amber),var(--gold));border-radius:999px;transform-origin:left}
+.p-budget{
+  background:rgba(255,255,255,.92);
+  border-radius:18px;padding:14px 16px;
+  box-shadow:0 14px 30px -16px rgba(31,42,55,.18);
+}
+.p-b-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2)}
+.p-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green);background:rgba(16,185,129,.1);padding:3px 9px;border-radius:999px}
+.p-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+.p-b-main{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+.p-b-main small{font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+.p-bar{height:7px;background:rgba(31,42,55,.07);border-radius:999px;margin-top:8px;overflow:hidden}
+.p-bar i{display:block;height:100%;width:38%;background:var(--green);border-radius:999px;transform-origin:left}
+.p-cats{display:flex;justify-content:space-between;margin-top:14px;padding:0 4px}
+.p-cat{text-align:center;font-size:12px;color:var(--ink-2)}
+.p-cat .bubble{
+  width:44px;height:44px;border-radius:16px;margin:0 auto 4px;
+  display:grid;place-items:center;
+}
+.p-cat:nth-child(1) .bubble{background:var(--mint);color:#0E9F6E}
+.p-cat:nth-child(2) .bubble{background:var(--sky);color:#2563EB}
+.p-cat:nth-child(3) .bubble{background:var(--cream);color:#C08A2D}
+.p-cat:nth-child(4) .bubble{background:#FDF2F0;color:#E1705B}
+.demo-note{
+  text-align:center;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.12em;color:var(--ink-3);margin-top:14px;
+}
+/* ============ marquee ============ */
+.marquee{
+  border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+  padding:20px 0;overflow:hidden;background:rgba(255,255,255,.5);
+  position:relative;z-index:1;
+}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite;will-change:transform}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-group{display:flex;align-items:center;gap:34px;padding-right:34px}
+.mq-item{
+  display:flex;align-items:center;gap:12px;white-space:nowrap;
+  font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:.04em;
+}
+.mq-item .ic-f{width:13px;height:13px;color:var(--amber)}
+/* ============ pet section ============ */
+.pet-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;margin-top:44px;align-items:stretch}
+.bezel{
+  background:#fff;border:1px solid var(--hairline);
+  border-radius:var(--r-xl);padding:10px;
+  box-shadow:var(--shadow-card);
+}
+.core{border-radius:calc(var(--r-xl) - 10px);height:100%}
+.pet-stage{
+  background:linear-gradient(165deg,var(--cream) 0%,#FFFDF8 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:44px 24px 34px;position:relative;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+}
+.pet-stage:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:inherit}
+.pet-stage svg.dog{width:200px;height:200px;animation:pfloat 4.6s ease-in-out infinite alternate}
+.pet-stage.happy svg.dog{animation:dogbounce .62s var(--ease) infinite alternate}
+@keyframes dogbounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(3deg)}}
+.dog .tail{transform-origin:118px 96px;animation:wag 2.6s var(--ease) infinite alternate}
+@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.pet-stage.happy .tail{animation:wagfast .34s ease-in-out infinite alternate}
+@keyframes wagfast{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+.pet-stage.sleepy .tail{animation:none;transform:rotate(4deg)}
+.pet-mood{
+  margin-top:18px;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.8);border:1px solid var(--hairline);
+  border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;
+}
+.pet-mood .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.pet-stage.sleepy .pet-mood .dot{background:var(--ink-3)}
+.pet-stage.happy .pet-mood .dot{background:var(--green)}
+.pet-stage.proud .pet-mood .dot{background:var(--gold)}
+.pet-hint{margin-top:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--ink-3)}
+.pet-count{margin-top:6px;font-size:12.5px;color:var(--ink-3);min-height:1.4em}
+/* dog mood faces */
+.dog .m-happy,.dog .m-sleepy,.dog .m-proud{display:none}
+.dog .mouth-tongue{display:none}
+.pet-stage.happy .m-open,.pet-stage.sleepy .m-open,.pet-stage.proud .m-open{display:none}
+.pet-stage.happy .m-happy,.pet-stage.sleepy .m-sleepy,.pet-stage.proud .m-proud{display:block}
+.pet-stage.happy .mouth-open,.pet-stage.sleepy .mouth-open,.pet-stage.proud .mouth-open{display:none}
+.pet-stage.happy .mouth-tongue{display:block}
+.pet-stage.sleepy svg.dog{animation-duration:7s;opacity:.94}
+/* mood bubbles */
+.mood-fx{position:absolute;top:56px;left:50%;transform:translateX(-50%);pointer-events:none}
+.mood-fx span{position:absolute;opacity:0}
+.pet-stage.happy .heartfx span{opacity:1;animation:rise 1.5s var(--ease) infinite}
+.pet-stage.happy .heartfx span:nth-child(2){animation-delay:.4s;left:34px}
+.pet-stage.happy .heartfx span:nth-child(3){animation-delay:.8s;left:-30px}
+.heartfx span{left:0;top:0}
+@keyframes rise{0%{transform:translateY(6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-46px) scale(1.1);opacity:0}}
+.pet-stage.sleepy .zzzfx span{opacity:1;animation:zzz 2.4s ease-in-out infinite}
+.pet-stage.sleepy .zzzfx span:nth-child(2){animation-delay:.5s;transform:translate(14px,-14px) scale(.8)}
+.pet-stage.sleepy .zzzfx span:nth-child(3){animation-delay:1s;transform:translate(26px,-26px) scale(.65)}
+@keyframes zzz{0%{opacity:0;translate:0 4px}30%{opacity:.9}100%{opacity:0;translate:4px -12px}}
+.pet-stage.proud .starfx{opacity:1;animation:twinkle 1.8s ease-in-out infinite alternate}
+.starfx{opacity:0;transition:opacity .4s}
+@keyframes twinkle{from{transform:scale(.8);opacity:.6}to{transform:scale(1.1);opacity:1}}
+/* pet facts column */
+.pet-facts{display:flex;flex-direction:column;gap:16px}
+.fact{
+  background:#fff;border:1px solid var(--hairline);border-radius:var(--r-lg);
+  padding:22px 24px;flex:1;display:flex;gap:16px;align-items:flex-start;
+  box-shadow:0 14px 30px -20px rgba(31,42,55,.12);
+}
+.fact .fi{
+  width:44px;height:44px;border-radius:14px;flex:none;
+  display:grid;place-items:center;
+}
+.fact h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
+.fact p{font-size:14px;color:var(--ink-2);line-height:1.7}
+.fact-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fact-tags i{
+  font-style:normal;font-size:12px;color:var(--ink-2);
+  background:var(--cream);border-radius:999px;padding:4px 11px;
+}
+/* ============ bento ============ */
+.bento{
+  display:grid;gap:18px;margin-top:48px;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-areas:
+    "rec rec wish"
+    "stat cal wish"
+    "cur note asset";
+}
+.b-card{display:flex;flex-direction:column}
+.b-core{padding:26px 26px 24px;flex:1;display:flex;flex-direction:column;gap:10px}
+.b-rec{grid-area:rec}.b-wish{grid-area:wish}.b-stat{grid-area:stat}
+.b-cal{grid-area:cal}.b-cur{grid-area:cur}.b-note{grid-area:note}.b-asset{grid-area:asset}
+.b-h{display:flex;align-items:center;gap:12px}
+.b-h .bi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.b-h h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.b-core>p{font-size:14px;color:var(--ink-2);line-height:1.72}
+.b-blue{background:var(--lime-tint);color:var(--accent-deep)}
+.b-mint{background:var(--mint);color:#0E9F6E}
+.b-cream{background:var(--cream);color:#C08A2D}
+.b-red{background:#FDF2F0;color:#E1705B}
+.b-gold{background:#FBF3E6;color:#B98A45}
+/* wide record card paths */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.path{
+  background:#fff;border:1px solid var(--hairline);border-radius:var(--r-md);
+  padding:16px;display:flex;flex-direction:column;gap:8px;
+}
+.path .pi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.path h4{font-size:14px;font-weight:700}
+.path p{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+/* wish card */
+.b-wish .core{background:linear-gradient(168deg,#FBF3E6 0%,#FDF9F1 60%)}
+.wish-jar{margin:auto 0;display:flex;justify-content:center;padding:8px 0 2px}
+.wish-num{font-size:15px;font-weight:700;color:#8A6428;letter-spacing:.01em}
+.wish-num small{font-weight:500;color:#8A6428;font-size:12px}
+.wish-bar{height:8px;background:rgba(185,138,69,.18);border-radius:999px;margin-top:8px;overflow:hidden}
+.wish-bar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--gold),var(--amber));border-radius:999px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+.rv.on .wish-bar i{transform:scaleX(1)}
+.wish-note{font-size:12px;color:#8A6428;margin-top:8px;line-height:1.6}
+/* chart card */
+.mini-chart{margin-top:6px}
+.demo-cap{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--ink-3);margin-top:8px}
+/* ============ privacy dark ============ */
+.dark-band{background:var(--dark);color:var(--paper-on-dark);border-radius:var(--r-xl) var(--r-xl) 0 0;position:relative;z-index:1}
+.dark-band .eyebrow{color:var(--muted-on-dark)}
+.dark-band h2{color:#fff}
+.dark-band .lede{color:var(--muted-on-dark);max-width:36em}
+.dark-inner{max-width:1120px;margin:0 auto;padding:110px 24px 120px}
+.priv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.priv-card{
+  background:var(--dark-2);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--r-lg);padding:26px 24px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.priv-card .pi{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:var(--egg)}
+.priv-card h3{font-size:16.5px;font-weight:700;color:#fff;letter-spacing:.01em}
+.priv-card p{font-size:14px;color:var(--muted-on-dark);line-height:1.75}
+/* ============ changelog ============ */
+.tl{margin-top:52px;position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--hairline-strong)}
+.tl-item{position:relative;padding-bottom:44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:var(--paper);border:2px solid var(--amber);
+}
+.tl-item.latest::before{background:var(--amber)}
+.tl-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tl-v{font-family:var(--font-mono);font-weight:700;font-size:17px;letter-spacing:.02em}
+.tl-date{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--ink-3)}
+.tl-badge{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;
+  color:#8A6428;background:#FBF3E6;border-radius:999px;padding:4px 11px;
+}
+.tl-item ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.tl-item li{font-size:14.5px;color:var(--ink-2);display:flex;gap:10px;line-height:1.65}
+.tl-item li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink-3);flex:none;margin-top:.55em}
+/* ============ faq ============ */
+.faq{margin-top:48px;border-top:1px solid var(--hairline-strong);max-width:820px}
+.faq details{border-bottom:1px solid var(--hairline)}
+.faq summary{
+  display:flex;align-items:baseline;gap:16px;
+  padding:22px 4px;cursor:pointer;list-style:none;
+  font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--accent-deep)}
+.faq summary .qno{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.1em;flex:none}
+.faq summary .plus{position:relative;width:14px;height:14px;flex:none;align-self:center;transition:transform .3s var(--ease)}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;background:var(--ink-2);border-radius:1px}
+.faq summary .plus::before{left:0;right:0;top:6px;height:2px}
+.faq summary .plus::after{top:0;bottom:0;left:6px;width:2px;transition:transform .3s var(--ease)}
+.faq details[open] .plus::after{transform:scaleY(0)}
+.faq .a{padding:0 40px 24px 42px;color:var(--ink-2);font-size:14.5px;line-height:1.85;max-width:60ch}
+/* ============ open band ============ */
+.open-band{background:linear-gradient(172deg,var(--dark) 0%,#262A34 100%);color:var(--paper-on-dark);border-radius:var(--r-xl);position:relative;z-index:1;overflow:hidden}
+.open-band::after{
+  content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;
+  background:radial-gradient(closest-side,rgba(246,173,85,.14),transparent 72%);
+  pointer-events:none;
+}
+.open-inner{padding:88px 48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;z-index:1}
+.open-inner .eyebrow{color:var(--muted-on-dark)}
+.open-inner h2{color:#fff;margin-top:14px}
+.open-steps{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:0;counter-reset:st}
+.open-steps li{
+  counter-increment:st;display:flex;gap:16px;align-items:baseline;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:15px;color:#D8DCE4;line-height:1.6;
+}
+.open-steps li:last-child{border-bottom:none}
+.open-steps li::before{
+  content:counter(st,decimal-leading-zero);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;
+  color:var(--amber);flex:none;
+}
+.open-cta{display:flex;flex-direction:column;gap:14px;align-items:center}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--egg);color:var(--ink);border:none;cursor:pointer;
+  border-radius:999px;padding:16px 26px;font-size:16px;font-weight:700;
+  font-family:var(--font-sans);letter-spacing:.01em;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  box-shadow:0 18px 40px -14px rgba(254,252,191,.35);
+}
+.copy-btn:hover{transform:translateY(-2px)}
+.copy-btn:active{transform:scale(.98)}
+.copy-btn .ic{width:18px;height:18px}
+.copy-tip{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:var(--muted-on-dark)}
+.open-launch{
+  display:none;align-items:center;gap:10px;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:12px 22px;color:var(--paper-on-dark);font-size:15px;font-weight:600;
+  letter-spacing:.02em;font-family:var(--font-sans);
+  transition:transform .3s var(--ease),background .3s var(--ease);
+}
+.open-launch .ic{width:17px;height:17px}
+.open-launch:hover{background:rgba(255,255,255,.08)}
+.open-launch:active{transform:scale(.98)}
+/* ============ footer ============ */
+footer{border-top:1px solid var(--hairline);margin-top:110px;padding:30px 0 42px;position:relative;z-index:1;background:var(--paper)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.foot-brand .mark{width:22px;height:22px}
+.foot-meta{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--ink-3)}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;border-radius:999px;
+  padding:12px 22px;font-size:14px;font-weight:500;
+  opacity:0;pointer-events:none;z-index:99;
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ic{width:16px;height:16px;color:var(--egg)}
+/* ============ responsive ============ */
+@media (max-width:1020px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"rec rec" "wish stat" "wish cal" "cur note" "asset asset"}
+}
+@media (max-width:880px){
+  section{padding:84px 0}
+  .hero{padding-top:48px;min-height:0}
+  .hero .wrap{grid-template-columns:1fr;gap:52px}
+  .pet-grid{grid-template-columns:1fr}
+  .priv-grid{grid-template-columns:1fr}
+  .open-inner{grid-template-columns:1fr;padding:64px 30px}
+  .nav-links{display:none}
+  /* 移动端入场只保留位移+透明度，去掉大面积 blur 重绘 */
+  .has-io .rv{filter:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+}
+@media (max-width:600px){
+  .nav-hidden{transform:none}
+  .bento{grid-template-columns:1fr;grid-template-areas:"rec" "wish" "stat" "cal" "cur" "note" "asset"}
+  .paths{grid-template-columns:1fr}
+  h1{font-size:clamp(38px,10vw,52px)}
+  .nav{position:static;padding:16px 16px 0}
+  .brand .cn{display:none}
+  .brand .mark{width:22px;height:22px}
+  .nav-cta{display:none}
+  .nav-links{display:flex;gap:4px;font-size:12px}
+  .nav-links a{white-space:nowrap;padding:8px 3px}
+  .nav-pill{gap:8px;padding:8px 6px 8px 10px}
+  .hero{padding-top:40px}
+}
+@media (max-width:360px){
+  .hero-tag .tag-x{display:none}
+  .nav-links .nav-faq{display:none}
+}
+.tag-x::before{content:attr(data-label)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- inline svg sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.1"/><circle cx="12" cy="6.4" r="2.1"/><circle cx="17" cy="8" r="2.1"/><ellipse cx="12" cy="14.6" rx="4.6" ry="3.8"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-8 8 8 8 0 0 1-8-8Z"/><path d="M9 8c0-1.4 1-1.6 1-3M13 8c0-1.4 1-1.6 1-3"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M4 11h16M8 21l1.2-4M16 21l-1.2-4"/><circle cx="8.5" cy="14.5" r=".9"/><circle cx="15.5" cy="14.5" r=".9"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".9"/><circle cx="18" cy="14.5" r=".9"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6Z"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7 4h10M8 4v3c-1.6 1.2-3 3.4-3 6 0 4.4 3.1 8 7 8s7-3.6 7-8c0-2.6-1.4-4.8-3-6V4"/><path d="M12 10v4M10 12h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m14 4 6 6L9 21H3v-6Z"/><path d="m12 6 6 6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 6V5a2 2 0 0 1 2-2h11M16 13h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 15v4h14v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9c-1.2-2.7.4-6 3.5-6 2 0 3.5 1.2 5.5 3.6C14 6.2 15.5 5 17.5 5c3.1 0 4.7 3.3 3.5 6-2 4.4-9 9-9 9Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8Z"/></symbol>
+    <!-- logo mark: the egg, from assets/pet/egg.svg -->
+    <symbol id="i-egg" viewBox="0 0 128 128">
+      <ellipse cx="64" cy="110" rx="40" ry="10" fill="#CBD5E0" opacity=".5"/>
+      <path d="M64 16 C 30 16, 20 60, 20 80 C 20 105, 40 112, 64 112 C 88 112, 108 105, 108 80 C 108 60, 98 16, 64 16 Z" fill="#FEFCBF" stroke="#4A5568" stroke-width="4"/>
+      <circle cx="50" cy="50" r="8" fill="#F6AD55" opacity=".6"/>
+      <circle cx="80" cy="70" r="12" fill="#F6AD55" opacity=".6"/>
+      <circle cx="45" cy="90" r="6" fill="#F6AD55" opacity=".6"/>
+      <ellipse cx="50" cy="35" rx="8" ry="12" fill="#fff" opacity=".6" transform="rotate(-20 50 35)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="mesh" aria-hidden="true"></div>
+
+<!-- ============ nav ============ -->
+<header class="nav">
+  <nav class="nav-pill" aria-label="站点导航">
+    <a class="brand" href="#top" aria-label="青柠记账，回到顶部">
+      <svg class="mark" aria-hidden="true"><use href="#i-egg"/></svg>
+      <span class="cn" aria-hidden="true">青柠记账<span class="en" aria-hidden="true">FINANCIAL PET</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#pet">宠物系统</a>
+      <a href="#features">功能</a>
+      <a href="#privacy">数据</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#faq" class="nav-faq">常见问题</a>
+    </div>
+    <button class="nav-cta" type="button" data-copy aria-label="打开方式"><span class="t-main" data-label="打开方式"></span><span class="t-sub" data-label="复制链接直达" aria-hidden="true"></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ hero ============ -->
+  <section class="hero" data-od-id="hero">
+    <div class="wrap">
+      <div>
+        <span class="hero-tag rv">微信小程序 · <b>v4.3.23</b><span class="tag-x" data-label=" · 账单不出手机"></span></span>
+        <h1 class="rv" data-d="1">每记一笔账，<br><span class="h1-u">它就长大一点<svg viewBox="0 0 200 12" aria-hidden="true"><path d="M3 9 C 50 3, 150 3, 197 8"/></svg></span>。</h1>
+        <p class="hero-lede rv" data-d="2">「青柠记账」是一个不上传任何账单的微信小程序——没有账号，没有云端，你记下的每一笔都只存在手机本地。作为交换，你得照顾一只从蛋里孵出来的小狗：记一笔，它攒一点经验；坚持得越久，它越神气。</p>
+        <div class="hero-cta rv" data-d="3">
+          <button class="btn btn-primary" type="button" data-copy>
+            复制小程序链接
+            <span class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
+          <a class="btn btn-ghost" href="#pet">先去认识它</a>
+        </div>
+        <p class="hero-meta rv" data-d="3">打开即用 · 不注册不登录 · 随时导出备份</p>
+      </div>
+
+      <div class="hero-phone rv" data-d="2">
+        <div class="phone" role="img" aria-label="青柠记账小程序界面演示：宠物蛋、预算卡片与快捷分类">
+          <div class="screen" aria-hidden="true">
+            <div class="island"></div>
+            <div class="p-brand" data-label="Financial Pet"></div>
+            <div class="p-pet">
+              <span class="p-dialog">今天也记了一笔，好耶！</span>
+              <svg class="egg" aria-hidden="true"><use href="#i-egg"/></svg>
+            </div>
+            <div class="p-status">
+              <span class="p-lv">Lv.4 · 幼犬期</span>
+              <span class="p-exp"><i style="transform:scaleX(.62)"></i></span>
+            </div>
+            <div class="p-budget">
+              <div class="p-b-row">
+                <span>本月预算剩余</span>
+                <span class="p-badge">正常</span>
+              </div>
+              <div class="p-b-main"><small>¥</small>1,236<small>.40</small> <small>/ ¥2,000.00</small></div>
+              <div class="p-bar"><i style="transform:scaleX(.62)"></i></div>
+            </div>
+            <div class="p-cats">
+              <div class="p-cat"><span class="bubble"><svg class="ic"><use href="#i-bowl"/></svg></span>餐饮</div>
+              <div class="p-cat"><span class="bubble"><svg class="ic"><use href="#i-bus"/></svg></span>交通</div>
+              <div class="p-cat"><span class="bubble"><svg class="ic"><use href="#i-bag"/></svg></span>购物</div>
+              <div class="p-cat"><span class="bubble"><svg class="ic"><use href="#i-pad"/></svg></span>娱乐</div>
+            </div>
+            <p class="demo-note">界面演示 · 数据为示例</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ marquee ============ -->
+  <div class="marquee" data-od-id="marquee" data-full-bleed aria-label="功能一览">
+    <div class="mq-track">
+      <div class="mq-group">
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>语音记账</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>微信 · 支付宝账单导入</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>自动记账</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>心愿存钱罐</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>2027 年节假日</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>多币种换算</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>手写笔记与待办</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>资产管理</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>三段震动反馈</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>成就系统</span>
+      </div>
+      <div class="mq-group" aria-hidden="true">
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>语音记账</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>微信 · 支付宝账单导入</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>自动记账</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>心愿存钱罐</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>2027 年节假日</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>多币种换算</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>手写笔记与待办</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>资产管理</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>三段震动反馈</span>
+        <span class="mq-item"><svg class="ic-f"><use href="#i-paw"/></svg>成就系统</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 pet ============ -->
+  <section id="pet" data-od-id="pet">
+    <div class="wrap">
+      <span class="eyebrow rv">01 · 宠物系统</span>
+      <h2 class="rv" data-d="1">它陪你记账，你陪它长大</h2>
+      <p class="lede rv" data-d="2">记账是个枯燥的动作，所以它长出了一只小狗。七种心情状态、等级与经验，全部离线运行——不是贴纸，是一套状态机。你坚持记账，它攒经验升级；几天没记，它就蔫蔫地趴着。</p>
+
+      <div class="pet-grid">
+        <div class="bezel rv" data-d="1">
+          <div class="core pet-stage" id="petStage" tabindex="0" role="button" aria-label="宠物互动区：点击切换宠物心情">
+            <div class="mood-fx">
+              <span class="heartfx" aria-hidden="true"><svg class="ic-f" width="16" height="16" viewBox="0 0 24 24" fill="#F6AD55" style="display:inline"><use href="#i-heart"/></svg></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span class="zzzfx" aria-hidden="true">
+                <svg width="34" height="20" viewBox="0 0 34 20" style="position:absolute;left:-8px;top:-16px"><text x="0" y="16" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700" fill="#4A5568">Z</text><text x="14" y="19" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#4A5568">z</text></svg>
+              </span>
+              <span class="starfx" aria-hidden="true"><svg class="ic-f" width="18" height="18" viewBox="0 0 24 24" fill="#D4A76A" style="position:absolute;left:-10px;top:-24px"><use href="#i-star"/></svg></span>
+            </div>
+
+            <svg class="dog" viewBox="0 0 128 128" aria-hidden="true">
+              <ellipse cx="62" cy="113" rx="34" ry="7" fill="#CBD5E0" opacity=".5"/>
+              <g class="tail">
+                <path d="M98 96 C 112 94, 118 84, 113 74" stroke="#4A5568" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <path d="M98 96 C 110 94, 116 85, 112 76" stroke="#F6AD55" stroke-width="0" fill="none"/>
+              </g>
+              <!-- ears -->
+              <path d="M35 40 C 24 42, 21 58, 28 67 C 34 73, 43 67, 43 57 Z" fill="#F6AD55" stroke="#4A5568" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M89 40 C 100 42, 103 58, 96 67 C 90 73, 81 67, 81 57 Z" fill="#F6AD55" stroke="#4A5568" stroke-width="4" stroke-linejoin="round"/>
+              <!-- body -->
+              <path d="M62 32 C 36 32, 27 62, 27 83 C 27 104, 45 111, 62 111 C 79 111, 97 104, 97 83 C 97 62, 88 32, 62 32 Z" fill="#FEFCBF" stroke="#4A5568" stroke-width="4"/>
+              <!-- spots -->
+              <circle cx="43" cy="88" r="7.5" fill="#F6AD55" opacity=".55"/>
+              <circle cx="80" cy="66" r="8" fill="#F6AD55" opacity=".55"/>
+              <!-- face -->
+              <g class="m-open">
+                <circle cx="49" cy="56" r="4" fill="#4A5568"/>
+                <circle cx="75" cy="56" r="4" fill="#4A5568"/>
+                <circle cx="50.5" cy="54.5" r="1.3" fill="#fff"/>
+                <circle cx="76.5" cy="54.5" r="1.3" fill="#fff"/>
+              </g>
+              <g class="m-happy">
+                <path d="M44 58 Q 49 50, 54 58" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M70 58 Q 75 50, 80 58" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="m-sleepy">
+                <path d="M44 57 Q 49 60, 54 57" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M70 57 Q 75 60, 80 57" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="m-proud">
+                <path d="M45 57 Q 49 61, 53 57" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M71 57 Q 75 61, 79 57" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- blush -->
+              <ellipse cx="42" cy="66" rx="5" ry="3" fill="#F9C9C0" opacity=".85"/>
+              <ellipse cx="82" cy="66" rx="5" ry="3" fill="#F9C9C0" opacity=".85"/>
+              <!-- nose + mouth -->
+              <path d="M60 63 Q 62 65, 64 63" stroke="#4A5568" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <g class="mouth-open">
+                <path d="M57 69 Q 62 74, 67 69" stroke="#4A5568" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="mouth-tongue">
+                <path d="M57 68 Q 62 76, 67 68" stroke="#4A5568" stroke-width="3.5" fill="#4A5568" stroke-linecap="round"/>
+                <path d="M60 74 Q 62 79, 64 74 Z" fill="#E1705B"/>
+              </g>
+            </svg>
+
+            <span class="pet-mood"><span class="dot"></span><span id="moodLabel">待机中 · 摇尾巴</span></span>
+            <span class="pet-hint">点击互动 · TAP TO PET</span>
+            <span class="pet-count" id="petCount"></span>
+          </div>
+        </div>
+
+        <div class="pet-facts">
+          <div class="fact rv" data-d="1">
+            <span class="fi" style="background:var(--cream);color:#C08A2D"><svg class="ic"><use href="#i-heart"/></svg></span>
+            <div>
+              <h3>七种心情状态机</h3>
+              <p>待机、睡觉、犯困、饥饿、被摸时的俏皮、记账后的满足、开心时的蹦跳——每种状态都有独立的动画与反应。</p>
+              <div class="fact-tags"><i>待机</i><i>睡觉</i><i>犯困</i><i>饥饿</i><i>互动</i><i>开心</i><i>满足</i></div>
+            </div>
+          </div>
+          <div class="fact rv" data-d="2">
+            <span class="fi" style="background:var(--lime-tint);color:var(--accent-deep)"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <div>
+              <h3>经验来自每一笔</h3>
+              <p>记一笔账，它涨一点经验；等级提升时它会第一时间告诉你。连续记账还有额外奖励可领。</p>
+            </div>
+          </div>
+          <div class="fact rv" data-d="3">
+            <span class="fi" style="background:var(--mint);color:#0E9F6E"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>断网也活着</h3>
+              <p>宠物动画内置本地兜底形象，加载失败自动回退，弱网、无网都不会破图。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 features ============ -->
+  <section id="features" data-od-id="features">
+    <div class="wrap">
+      <span class="eyebrow rv">02 · 功能</span>
+      <h2 class="rv" data-d="1">把日子记清楚</h2>
+      <p class="lede rv" data-d="2">记账、统计、预算、心愿、笔记、资产，五个标签页全部装进一个小程序里，所有计算都在你的手机上完成。</p>
+
+      <div class="bento">
+        <!-- 记账 wide -->
+        <div class="bezel b-card b-rec rv">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-blue"><svg class="ic"><use href="#i-doc"/></svg></span>
+              <h3>记一笔，有三条路</h3>
+            </div>
+            <p>手动快速录入、张嘴就能记、账单自己长进来——按你当下最懒的状态选。</p>
+            <div class="paths">
+              <div class="path">
+                <span class="pi b-mint"><svg class="ic" width="17" height="17"><use href="#i-bolt"/></svg></span>
+                <h4>快速记账</h4>
+                <p>支出收入随手录，金额备注随时可改，分类拖拽排序，开始、变化、落位三段震动。</p>
+              </div>
+              <div class="path">
+                <span class="pi b-red"><svg class="ic" width="17" height="17"><use href="#i-mic"/></svg></span>
+                <h4>语音记账</h4>
+                <p>「今天午饭花了二十八」，说句话的功夫，账就记完了。</p>
+              </div>
+              <div class="path">
+                <span class="pi b-cream"><svg class="ic" width="17" height="17"><use href="#i-doc"/></svg></span>
+                <h4>账单导入</h4>
+                <p>微信、支付宝的账单文件直接解析导入，历史消费一键归档。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 心愿 tall -->
+        <div class="bezel b-card b-wish rv" data-d="1">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-gold"><svg class="ic"><use href="#i-jar"/></svg></span>
+              <h3>心愿存钱罐</h3>
+            </div>
+            <p>给想要的东西立个心愿，它按天帮你存。几天没打开也没关系——重新进来时自动补齐错过的存钱日，账单按真实日期归账。</p>
+            <div class="wish-jar" aria-hidden="true">
+              <svg width="120" height="104" viewBox="0 0 120 104">
+                <path d="M38 12h44M40 12v14c-8 6-14 17-14 30 0 26 12 40 34 40s34-14 34-40c0-13-6-24-14-30V12" fill="#FFFDF6" stroke="#B98A45" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M52 6h16" stroke="#B98A45" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M60 42v18M50 51h20" stroke="#D4A76A" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="42" cy="70" r="5" fill="#F6AD55" opacity=".8"/>
+                <circle cx="78" cy="62" r="5" fill="#F6AD55" opacity=".8"/>
+              </svg>
+            </div>
+            <div class="wish-num">已存 ¥612.00 <small>/ ¥900.00 · 新耳机（演示数据）</small></div>
+            <div class="wish-bar"><i></i></div>
+            <p class="wish-note">存满即达成，心愿金随时可取回，账目照记。</p>
+          </div>
+        </div>
+
+        <!-- 统计 -->
+        <div class="bezel b-card b-stat rv" data-d="1">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-blue"><svg class="ic"><use href="#i-chart"/></svg></span>
+              <h3>统计图表</h3>
+            </div>
+            <p>日、周、月的收支趋势与分类占比，花在哪里一眼看穿。</p>
+            <svg class="mini-chart" viewBox="0 0 220 110" role="img" aria-label="一周收支趋势图（演示数据）">
+              <line x1="8" y1="92" x2="212" y2="92" stroke="rgba(31,42,55,.14)" stroke-width="1"/>
+              <g>
+                <rect x="16"  y="58" width="14" height="34" rx="6" fill="#F6AD55" opacity=".85"/>
+                <rect x="44"  y="40" width="14" height="52" rx="6" fill="#F6AD55" opacity=".85"/>
+                <rect x="72"  y="66" width="14" height="26" rx="6" fill="#F6AD55" opacity=".85"/>
+                <rect x="100" y="30" width="14" height="62" rx="6" fill="#65A30D"/>
+                <rect x="128" y="52" width="14" height="40" rx="6" fill="#F6AD55" opacity=".85"/>
+                <rect x="156" y="72" width="14" height="20" rx="6" fill="#F6AD55" opacity=".85"/>
+                <rect x="184" y="46" width="14" height="46" rx="6" fill="#10B981" opacity=".9"/>
+              </g>
+              <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#636B78" text-anchor="middle">
+                <text x="23" y="104">一</text><text x="51" y="104">二</text><text x="79" y="104">三</text><text x="107" y="104">四</text><text x="135" y="104">五</text><text x="163" y="104">六</text><text x="191" y="104">日</text>
+              </g>
+            </svg>
+            <p class="demo-cap">演示数据 · DEMO</p>
+          </div>
+        </div>
+
+        <!-- 日历 -->
+        <div class="bezel b-card b-cal rv" data-d="2">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-red"><svg class="ic"><use href="#i-cal"/></svg></span>
+              <h3>日历与节假日</h3>
+            </div>
+            <p>2027 年放假安排已上线，春节 9 天连休一键看。节假日数据多源自动同步，不用等手动更新。</p>
+            <div class="fact-tags"><i>调休提醒</i><i>打卡连续天数</i><i>多源同步</i></div>
+          </div>
+        </div>
+
+        <!-- 多币种 -->
+        <div class="bezel b-card b-cur rv">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-cream"><svg class="ic"><use href="#i-swap"/></svg></span>
+              <h3>多币种换算</h3>
+            </div>
+            <p>出境、海淘、代购的钱也能记，币种一键切换，金额自动换算。</p>
+          </div>
+        </div>
+
+        <!-- 笔记 -->
+        <div class="bezel b-card b-note rv" data-d="1">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-mint"><svg class="ic"><use href="#i-pen"/></svg></span>
+              <h3>手写笔记与待办</h3>
+            </div>
+            <p>记账之外还想记点什么？手写、待办、清单都塞得下。</p>
+          </div>
+        </div>
+
+        <!-- 资产 -->
+        <div class="bezel b-card b-asset rv" data-d="2">
+          <div class="core b-core">
+            <div class="b-h">
+              <span class="bi b-blue"><svg class="ic"><use href="#i-wallet"/></svg></span>
+              <h3>资产管理</h3>
+            </div>
+            <p>账户、余额、转账、明细，一页看清家底，不只有流水。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 privacy ============ -->
+  <section id="privacy" class="dark-band" data-od-id="privacy" style="max-width:none">
+    <div class="dark-inner">
+      <span class="eyebrow rv">03 · 数据</span>
+      <h2 class="rv" data-d="1">账本不出手机。</h2>
+      <p class="lede rv" data-d="2">没有账号系统，没有云端，没有「上传后多端同步」。从每一笔账到宠物的等级，所有数据都存在你的手机本地缓存里——连开发者自己都拿不到。</p>
+
+      <div class="priv-grid">
+        <div class="priv-card rv">
+          <span class="pi"><svg class="ic"><use href="#i-lock"/></svg></span>
+          <h3>不注册、不登录</h3>
+          <p>打开即用。没有手机号、没有用户系统、没有个性化追踪，你甚至找不到一个注册按钮。</p>
+        </div>
+        <div class="priv-card rv" data-d="1">
+          <span class="pi"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <h3>账单不上云</h3>
+          <p>写账、统计、养宠全程在本机完成。联网只用于节假日数据同步和公告，与你的记录无关。</p>
+        </div>
+        <div class="priv-card rv" data-d="2">
+          <span class="pi"><svg class="ic"><use href="#i-export"/></svg></span>
+          <h3>想走，随时走</h3>
+          <p>一键导出 JSON 备份：记录、分类、资产、心愿、宠物、成就打包带走，数据格式不设门槛。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 changelog ============ -->
+  <section id="changelog" data-od-id="changelog">
+    <div class="wrap">
+      <span class="eyebrow rv">04 · 更新日志</span>
+      <h2 class="rv" data-d="1">狗在长大，版本号也是</h2>
+      <p class="lede rv" data-d="2">从 v1.0.0 到 v4.3.23，下面每一条都真实发布过，也可以在小程序内的更新提示里逐条核对。</p>
+
+      <div class="tl">
+        <div class="tl-item latest rv">
+          <div class="tl-head"><span class="tl-v">v4.3.23</span><time class="tl-date" datetime="2026-11-10">2026-11-10</time><span class="tl-badge">最新</span></div>
+          <ul>
+            <li>2027 节假日上线：支持 2027 年放假安排，春节 9 天连休一键看</li>
+            <li>节假日数据多源自动同步，无需等待手动更新</li>
+          </ul>
+        </div>
+        <div class="tl-item rv">
+          <div class="tl-head"><span class="tl-v">v4.3.19</span><time class="tl-date" datetime="2026-09-20">2026-09-20</time></div>
+          <ul>
+            <li>首屏图片秒显：弹窗与活动页图片首帧立即显示</li>
+            <li>宠物形象更稳：动画帧加载失败自动回退本地形象，杜绝破图</li>
+          </ul>
+        </div>
+        <div class="tl-item rv">
+          <div class="tl-head"><span class="tl-v">v4.3.18</span><time class="tl-date" datetime="2026-08-23">2026-08-23</time></div>
+          <ul>
+            <li>分类拖拽震动反馈：开始、变化、落位三段震动提示，手感更清晰</li>
+            <li>心愿自动存钱补漏：重新打开时自动补齐错过的存钱日，按真实日期归账</li>
+          </ul>
+        </div>
+        <div class="tl-item rv">
+          <div class="tl-head"><span class="tl-v">v4.3.10</span><time class="tl-date" datetime="2026-07-04">2026-07-04</time></div>
+          <ul>
+            <li>支持编辑记录的金额和备注，优化货币转换逻辑</li>
+          </ul>
+        </div>
+        <div class="tl-item rv">
+          <div class="tl-head"><span class="tl-v">v4.3.6</span><time class="tl-date" datetime="2026-06-25">2026-06-25</time></div>
+          <ul>
+            <li>心愿存钱罐重构，新增心愿存钱功能</li>
+          </ul>
+        </div>
+        <div class="tl-item rv">
+          <div class="tl-head"><span class="tl-v">v1.0.0</span><span class="tl-date">最初版本</span></div>
+          <ul>
+            <li>基础记账、统计图表、本地数据管理，一切从这里开始</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 faq ============ -->
+  <section id="faq" data-od-id="faq">
+    <div class="wrap">
+      <span class="eyebrow rv">05 · 常见问题</span>
+      <h2 class="rv" data-d="1">问得最多的，一次说清</h2>
+      <p class="lede rv" data-d="2">关于青柠记账的收费、数据安全和打开方式，答案都在这里，也都是事实。</p>
+
+      <div class="faq rv" data-d="2">
+        <details>
+          <summary><span class="qno">Q1</span>青柠记账收费吗？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">完全免费。看广告换奖励是可选的，不看也不影响任何记账功能。</p>
+        </details>
+        <details>
+          <summary><span class="qno">Q2</span>账单数据会上传到服务器吗？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">不会。全部数据只存在手机本地缓存里，没有账号系统和云端，联网仅用于节假日数据同步与公告，与你的记录无关。</p>
+        </details>
+        <details>
+          <summary><span class="qno">Q3</span>换手机或误删小程序后，数据怎么办？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">在「我的 → 导出数据」一键导出 JSON 备份，新设备导入即可完整恢复——记录、分类、资产、心愿、宠物、成就全部带走。</p>
+        </details>
+        <details>
+          <summary><span class="qno">Q4</span>支持哪些记账方式？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">手动快速记账、语音记账、自动记账，还可以直接导入微信、支付宝的账单文件，历史消费一键归档。</p>
+        </details>
+        <details>
+          <summary><span class="qno">Q5</span>宠物系统是什么？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">一只从蛋开始养的记账小狗：七种心情状态机、等级与经验，记一笔涨一点经验，全部离线运行。</p>
+        </details>
+        <details>
+          <summary><span class="qno">Q6</span>青柠记账和其他记账应用有什么区别？<span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">不注册不登录、无云端、数据不出设备，同时把记账做成宠物养成——枯燥的坚持变成看得见的陪伴。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 open ============ -->
+  <section data-od-id="open">
+    <div class="wrap">
+      <div class="open-band rv">
+        <div class="open-inner">
+          <div>
+            <span class="eyebrow">06 · 打开方式</span>
+            <h2>打开方式，只有一个</h2>
+            <ol class="open-steps">
+              <li>在微信首页顶部，搜索「青柠记账」</li>
+              <li>或者复制下方小程序链接，粘贴到任意微信聊天，点一下就能直达</li>
+              <li>电脑用户：点击右侧「电脑上直接打开」，在浏览器弹窗里允许打开微信即可</li>
+              <li>点开即用，无需下载安装，不注册不登录</li>
+              <li>「我的」页面里可以加入用户群，和同样养宠的记账朋友交流心得</li>
+            </ol>
+          </div>
+          <div class="open-cta">
+            <button class="copy-btn" type="button" data-copy>
+              复制小程序链接
+              <svg class="ic"><use href="#i-copy"/></svg>
+            </button>
+            <a class="open-launch" id="launchBtn" href="weixin://dl/business/?appid=wx77bbcd881d7a11cd&amp;path=pages/home/home&amp;env_version=release">
+              <svg class="ic"><use href="#i-arrow"/></svg>
+              电脑上直接打开
+            </a>
+            <span class="copy-tip">手机：粘贴到微信聊天直达 · 电脑：点击上方唤起微信</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ footer ============ -->
+<footer data-od-id="footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <svg class="mark" aria-hidden="true"><use href="#i-egg"/></svg>
+      青柠记账 · Financial Pet © 2026
+    </div>
+    <span class="foot-meta">v4.3.23 · 账单数据不出设备 · 本页不收集任何数据</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ic"><use href="#i-check"/></svg>
+  <span></span>
+</div>
+
+<script>
+(function(){
+  /* 启用 JS 后才隐藏待入场元素：无 JS 时内容始终可见 */
+  var root=document.documentElement;
+  root.classList.add('has-io');
+
+  /* scroll reveal：几何扫描判定可见性，不依赖 IntersectionObserver；
+     3 秒后兜底全量显现，保证内容永远不会因为滚动或事件被永久隐藏 */
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  function revealAll(){els.forEach(function(el){el.classList.add('on');});}
+  function inView(el){
+    var r=el.getBoundingClientRect();
+    return r.top<innerHeight*.94&&r.bottom>0;
+  }
+  function sweep(){
+    els.forEach(function(el){
+      if(!el.classList.contains('on')&&inView(el))el.classList.add('on');
+    });
+  }
+  var ticking=false;
+  function onScroll(){
+    if(!ticking){
+      ticking=true;
+      requestAnimationFrame(function(){sweep();ticking=false;});
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  sweep();
+  setTimeout(revealAll,3000);
+
+  /* 桌面浮动导航：下滑隐身、上滑回归，键盘聚焦时强制显示 */
+  var nav=document.querySelector('.nav'),lastY=window.scrollY;
+  if(nav){
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY;
+      if(y>120&&y>lastY+4){nav.classList.add('nav-hidden');}
+      else if(y<lastY-4||y<=120){nav.classList.remove('nav-hidden');}
+      lastY=y;
+    },{passive:true});
+    nav.addEventListener('focusin',function(){nav.classList.remove('nav-hidden');});
+  }
+
+  /* 导航高亮当前分区 */
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secMap={};
+  navLinks.forEach(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var sec=document.getElementById(id);
+    if(sec)secMap[id]=a;
+  });
+  if('IntersectionObserver' in window && Object.keys(secMap).length){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var link=secMap[e.target.id];
+        if(!link)return;
+        if(e.isIntersecting){link.setAttribute('aria-current','true');}
+        else{link.removeAttribute('aria-current');}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(secMap).forEach(function(id){spy.observe(document.getElementById(id));});
+  }
+
+  /* pet moods */
+  var stage=document.getElementById('petStage');
+  var label=document.getElementById('moodLabel');
+  var countEl=document.getElementById('petCount');
+  var moods=[
+    {cls:'',name:'待机中 · 摇尾巴'},
+    {cls:'happy',name:'开心 · 蹦跳摇尾巴'},
+    {cls:'sleepy',name:'犯困 · 打了个哈欠'},
+    {cls:'proud',name:'满足 · 刚记完一笔账'}
+  ];
+  var idx=0,taps=0;
+  function setMood(i){
+    stage.classList.remove('happy','sleepy','proud');
+    if(moods[i].cls)stage.classList.add(moods[i].cls);
+    label.textContent=moods[i].name;
+  }
+  function nextMood(){
+    idx=(idx+1)%moods.length;
+    setMood(idx);
+    taps++;
+    countEl.textContent=taps>=3?('已经摸了 '+taps+' 次，它很受用'):'';
+  }
+  stage.addEventListener('click',nextMood);
+  stage.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();nextMood();}
+  });
+
+  /* 电脑直接唤起：明文 Scheme 仅在微信外的浏览器生效（微信内置浏览器会报「页面无法访问」） */
+  function inWeChat(){
+    if(/micromessenger|wechat/i.test(navigator.userAgent))return true;
+    return typeof window.WeixinJSBridge!=='undefined'||typeof window.wx!=='undefined';
+  }
+  var launch=document.getElementById('launchBtn');
+  if(launch&&!inWeChat()){
+    launch.style.display='inline-flex';
+    launch.addEventListener('click',function(){
+      showToast('若浏览器弹出询问，请允许打开微信 · 无反应请复制链接粘贴到聊天');
+    });
+    /* 部分 PC 微信 UA 不带标识，桥对象注入后再补隐藏 */
+    var n=0,t=setInterval(function(){
+      n++;
+      if(inWeChat()){launch.style.display='none';clearInterval(t);}
+      if(n>10)clearInterval(t);
+    },300);
+  }
+
+  /* copy 小程序链接：短链粘贴到微信聊天，点一下即可直达小程序 */
+  var MP_LINK='#小程序://青柠记账/4Xfqnydkcq5R7Uo';
+  var toast=document.getElementById('toast'),tTimer=null;
+  function showToast(msg){
+    toast.querySelector('span').textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('show');},2600);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var done=function(msg){showToast(msg);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(MP_LINK).then(function(){
+          done('已复制小程序链接，粘贴到微信聊天，点一下即可打开');
+        }).catch(function(){done('复制失败，微信里搜索「青柠记账」也可以打开');});
+      }else{
+        done('微信里搜索「青柠记账」，或把链接粘贴到任意聊天');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

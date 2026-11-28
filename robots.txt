@@ -1,0 +1,17 @@
+# 部署时把 example.com 替换为你的正式域名
+User-agent: *
+Allow: /
+
+# AI 引擎爬虫明确放行（GEO）
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
