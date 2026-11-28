@@ -1,4 +1,3 @@
-# 部署时把 example.com 替换为你的正式域名
 User-agent: *
 Allow: /
 
@@ -14,4 +13,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://jui456.github.io/Lime-Journal-Pro/sitemap.xml
