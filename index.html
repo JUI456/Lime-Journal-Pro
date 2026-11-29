@@ -515,16 +515,13 @@ h1{
 .copy-btn:active{transform:scale(.98)}
 .copy-btn .ic{width:18px;height:18px}
 .copy-tip{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:var(--muted-on-dark)}
-.open-launch{
-  display:none;align-items:center;gap:10px;
-  border:1px solid rgba(255,255,255,.28);border-radius:999px;
-  padding:12px 22px;color:var(--paper-on-dark);font-size:15px;font-weight:600;
-  letter-spacing:.02em;font-family:var(--font-sans);
-  transition:transform .3s var(--ease),background .3s var(--ease);
+.qr-card{
+  background:#fff;border-radius:20px;padding:14px 14px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  box-shadow:0 16px 36px -16px rgba(0,0,0,.45);
 }
-.open-launch .ic{width:17px;height:17px}
-.open-launch:hover{background:rgba(255,255,255,.08)}
-.open-launch:active{transform:scale(.98)}
+.qr-card img{width:128px;height:128px;border-radius:8px}
+.qr-card span{font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.03em}
 /* ============ footer ============ */
 footer{border-top:1px solid var(--hairline);margin-top:110px;padding:30px 0 42px;position:relative;z-index:1;background:var(--paper)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -1080,25 +1077,24 @@ footer{border-top:1px solid var(--hairline);margin-top:110px;padding:30px 0 42px
         <div class="open-inner">
           <div>
             <span class="eyebrow">06 · 打开方式</span>
-            <h2>打开方式，只有一个</h2>
+            <h2>打开方式，都在这里</h2>
             <ol class="open-steps">
-              <li>在微信首页顶部，搜索「青柠记账」</li>
-              <li>或者复制下方小程序链接，粘贴到任意微信聊天，点一下就能直达</li>
-              <li>电脑用户：点击右侧「电脑上直接打开」，在浏览器弹窗里允许打开微信即可</li>
+              <li>手机：在微信首页顶部搜索「青柠记账」，或直接扫右侧二维码</li>
+              <li>电脑：复制小程序链接粘贴到微信聊天，点一下就能直达桌面微信</li>
               <li>点开即用，无需下载安装，不注册不登录</li>
               <li>「我的」页面里可以加入用户群，和同样养宠的记账朋友交流心得</li>
             </ol>
           </div>
           <div class="open-cta">
+            <div class="qr-card">
+              <img src="assets/weapp-qrcode.jpg" alt="青柠记账小程序码，微信扫码直达" width="128" height="128">
+              <span>微信扫码 · 直达小程序</span>
+            </div>
             <button class="copy-btn" type="button" data-copy>
               复制小程序链接
               <svg class="ic"><use href="#i-copy"/></svg>
             </button>
-            <a class="open-launch" id="launchBtn" href="weixin://dl/business/?appid=wx77bbcd881d7a11cd&amp;path=pages/home/home&amp;env_version=release">
-              <svg class="ic"><use href="#i-arrow"/></svg>
-              电脑上直接打开
-            </a>
-            <span class="copy-tip">手机：粘贴到微信聊天直达 · 电脑：点击上方唤起微信</span>
+            <span class="copy-tip">手机扫码打开 · 电脑粘贴到微信聊天</span>
           </div>
         </div>
       </div>
@@ -1212,25 +1208,6 @@ footer{border-top:1px solid var(--hairline);margin-top:110px;padding:30px 0 42px
   stage.addEventListener('keydown',function(e){
     if(e.key==='Enter'||e.key===' '){e.preventDefault();nextMood();}
   });
-
-  /* 电脑直接唤起：明文 Scheme 仅在微信外的浏览器生效（微信内置浏览器会报「页面无法访问」） */
-  function inWeChat(){
-    if(/micromessenger|wechat/i.test(navigator.userAgent))return true;
-    return typeof window.WeixinJSBridge!=='undefined'||typeof window.wx!=='undefined';
-  }
-  var launch=document.getElementById('launchBtn');
-  if(launch&&!inWeChat()){
-    launch.style.display='inline-flex';
-    launch.addEventListener('click',function(){
-      showToast('若浏览器弹出询问，请允许打开微信 · 无反应请复制链接粘贴到聊天');
-    });
-    /* 部分 PC 微信 UA 不带标识，桥对象注入后再补隐藏 */
-    var n=0,t=setInterval(function(){
-      n++;
-      if(inWeChat()){launch.style.display='none';clearInterval(t);}
-      if(n>10)clearInterval(t);
-    },300);
-  }
 
   /* copy 小程序链接：短链粘贴到微信聊天，点一下即可直达小程序 */
   var MP_LINK='#小程序://青柠记账/4Xfqnydkcq5R7Uo';
